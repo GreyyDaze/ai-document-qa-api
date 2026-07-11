@@ -61,7 +61,7 @@ def raw_text_cleaner(raw_text):
 
 # step1: list of string of file path by loop through the docs folder
 files = [str(f) for f in Path("docs").iterdir()]
-print(f"Files in docs: {files}")
+print(f"\nFiles in docs: {files}\n")
 
 
 # step 2 and 3: declared a list and run a loop for file extension check and parser and cleaning of file
@@ -74,11 +74,11 @@ for f in files:
     elif extension == ".docx":
         parsered_text = docx_parser(f)
     else: 
-        print(f"Unsuppoted file type. Skipping file.")
+        print(f"Unsuppoted file type. Skipping file.\n")
         continue
 
     if parsered_text is None or parsered_text.strip() == "":
-        print(f"{f} is empty. Cannot be processed. File skipped.")
+        print(f"{f} is empty. Cannot be processed. File skipped.\n")
         continue
 
     cleaned_text = raw_text_cleaner(parsered_text)
@@ -86,7 +86,7 @@ for f in files:
 
 # step 4: print list
 if cleaned_text_list != []:
-    print(f"All the cleaned text from the docs folder file: {cleaned_text_list}")
+    print(f"All the cleaned text from the docs folder:\n\n {cleaned_text_list}\n")
 
 
 
